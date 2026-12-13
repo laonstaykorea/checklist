@@ -38,7 +38,7 @@
       border-radius: 16px;
       padding: 16px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.05);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .title-row {
       display: flex;
@@ -75,6 +75,95 @@
       color: var(--muted);
       display: flex;
       justify-content: space-between;
+    }
+    .calc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .calc-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+    }
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .input-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .input-box label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .step-btn:active {
+      background: var(--primary-soft);
+    }
+    .num-input {
+      width: 64px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 4px;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .result-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .result-label {
+      font-size: 0.82rem;
+      color: #1e40af;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .result-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+    .result-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
     .step-card {
       background: var(--card);
@@ -166,6 +255,41 @@
         <span id="remainText">남은 항목 0개</span>
       </div>
     </div>
+
+    <section class="calc-card" aria-label="인원별 생수 및 수건 계산기">
+      <h2 class="calc-title">인원별 생수 · 수건 자동 계산</h2>
+      <div class="inputs-grid">
+        <div class="input-box">
+          <label for="guestCount">인원수 (명)</label>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="guestMinus" aria-label="인원 감소">-</button>
+            <input type="number" id="guestCount" class="num-input" min="1" max="30" value="2" />
+            <button type="button" class="step-btn" id="guestPlus" aria-label="인원 증가">+</button>
+          </div>
+        </div>
+        <div class="input-box">
+          <label for="nightCount">숙박 일수 (박)</label>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="nightMinus" aria-label="박수 감소">-</button>
+            <input type="number" id="nightCount" class="num-input" min="1" max="30" value="1" />
+            <button type="button" class="step-btn" id="nightPlus" aria-label="박수 증가">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <div class="result-label">웰컴 생수 (1병/1인×1박)</div>
+          <div class="result-val" id="waterTotal">2병</div>
+          <div class="result-sub" id="waterDetail">기준: 2명 × 1박 × 1병</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">수건 총 수량 (2장/1인×1박 + 고정)</div>
+          <div class="result-val" id="towelTotal">10장</div>
+          <div class="result-sub" id="towelDetail">욕실 4장 + 족욕탕 5장 + 세면대 1장</div>
+        </div>
+      </div>
+    </section>
 
     <div id="checklistRoot"></div>
   </div>
@@ -259,8 +383,63 @@
     ];
 
     const STORAGE_KEY = "laonstay_checklist_state_v1";
+    const CALC_KEY = "laonstay_checklist_calc_v1";
     const totalCount = STEPS.reduce((sum, s) => sum + s.items.length, 0);
     let checkedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    const guestInput = document.getElementById("guestCount");
+    const nightInput = document.getElementById("nightCount");
+
+    function updateSupplies() {
+      const guests = Math.max(1, Math.min(30, parseInt(guestInput.value, 10) || 1));
+      const nights = Math.max(1, Math.min(30, parseInt(nightInput.value, 10) || 1));
+      guestInput.value = guests;
+      nightInput.value = nights;
+
+      const waterCount = guests * nights;
+      const roomTowels = guests * nights * 2;
+      const footBathTowels = 5;
+      const sinkTowels = 1;
+      const totalTowels = roomTowels + footBathTowels + sinkTowels;
+
+      document.getElementById("waterTotal").textContent = `${waterCount}병`;
+      document.getElementById("waterDetail").textContent = `기준: ${guests}명 × ${nights}박 × 1병`;
+
+      document.getElementById("towelTotal").textContent = `${totalTowels}장`;
+      document.getElementById("towelDetail").textContent = `욕실 ${roomTowels}장 + 족욕탕 ${footBathTowels}장 + 세면대 ${sinkTowels}장`;
+
+      localStorage.setItem(CALC_KEY, JSON.stringify({ guests, nights }));
+    }
+
+    function loadCalcState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CALC_KEY) || "null");
+        if (saved) {
+          guestInput.value = saved.guests || 2;
+          nightInput.value = saved.nights || 1;
+        }
+      } catch (e) {}
+      updateSupplies();
+    }
+
+    document.getElementById("guestMinus").addEventListener("click", () => {
+      guestInput.value = (parseInt(guestInput.value, 10) || 2) - 1;
+      updateSupplies();
+    });
+    document.getElementById("guestPlus").addEventListener("click", () => {
+      guestInput.value = (parseInt(guestInput.value, 10) || 2) + 1;
+      updateSupplies();
+    });
+    document.getElementById("nightMinus").addEventListener("click", () => {
+      nightInput.value = (parseInt(nightInput.value, 10) || 1) - 1;
+      updateSupplies();
+    });
+    document.getElementById("nightPlus").addEventListener("click", () => {
+      nightInput.value = (parseInt(nightInput.value, 10) || 1) + 1;
+      updateSupplies();
+    });
+    guestInput.addEventListener("input", updateSupplies);
+    nightInput.addEventListener("input", updateSupplies);
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedSet]));
@@ -338,6 +517,7 @@
       }
     });
 
+    loadCalcState();
     render();
   </script>
 </body>
