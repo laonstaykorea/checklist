@@ -14,6 +14,8 @@
       --primary-soft: #eff6ff;
       --border: #e5e7eb;
       --success: #16a34a;
+      --kakao: #fee500;
+      --kakao-text: #191919;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,13 +24,9 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 96px;
+      padding-bottom: 104px;
     }
-    .wrap {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 16px; }
     .header {
       position: sticky;
       top: 0;
@@ -47,197 +45,81 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    h1 {
-      font-size: 1.2rem;
-      margin: 0;
-    }
-    .pct {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .bar-bg {
-      width: 100%;
-      height: 12px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--success));
-      transition: width 0.25s ease;
-    }
-    .stats {
-      margin-top: 8px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-    }
-    .calc-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .calc-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 0 0 12px 0;
-    }
-    .inputs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .input-box {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .input-box label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .step-btn {
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #ffffff;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .step-btn:active {
-      background: var(--primary-soft);
-    }
-    .num-input {
-      width: 64px;
-      text-align: center;
-      font-size: 1.05rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 4px;
-      background: #ffffff;
-      color: var(--text);
-    }
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .result-box {
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .result-label {
-      font-size: 0.82rem;
-      color: #1e40af;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .result-val {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #1d4ed8;
-    }
-    .result-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .step-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .step-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin: 0 0 12px 0;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 10px 8px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .item:hover {
-      background: var(--primary-soft);
-    }
-    .item input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-    .item.done label {
-      text-decoration: line-through;
-      color: #9ca3af;
-    }
-    .item label {
-      font-size: 0.96rem;
-      cursor: pointer;
-      flex: 1;
-    }
+    h1 { font-size: 1.2rem; margin: 0; }
+    .pct { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+    .bar-bg { width: 100%; height: 12px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.25s ease; }
+    .stats { margin-top: 8px; font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; }
+    .step-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .step-title { font-size: 1.02rem; font-weight: 700; margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 8px; border-radius: 10px; cursor: pointer; transition: background 0.15s ease; }
+    .item:hover { background: var(--primary-soft); }
+    .item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary); cursor: pointer; }
+    .item.done label { text-decoration: line-through; color: #9ca3af; }
+    .item label { font-size: 0.96rem; cursor: pointer; flex: 1; }
     .footer-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.96);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       padding: 12px 16px;
+      z-index: 30;
     }
     .footer-inner {
       max-width: 680px;
       margin: 0 auto;
       display: flex;
-      justify-content: center;
+      gap: 10px;
     }
     .reset-btn {
-      width: 100%;
-      padding: 13px 18px;
-      font-size: 1rem;
+      flex: 1;
+      padding: 13px 14px;
+      font-size: 0.95rem;
       font-weight: 700;
-      border: none;
+      border: 1px solid #fecaca;
       border-radius: 12px;
-      background: #ef4444;
-      color: #fff;
+      background: #fef2f2;
+      color: #dc2626;
       cursor: pointer;
     }
-    .reset-btn:active {
-      transform: scale(0.99);
+    .kakao-btn {
+      flex: 2;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      background: var(--kakao);
+      color: var(--kakao-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
+    .reset-btn:active, .kakao-btn:active { transform: scale(0.99); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      background: rgba(24, 24, 27, 0.92);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -256,47 +138,15 @@
       </div>
     </div>
 
-    <section class="calc-card" aria-label="인원별 생수 및 수건 계산기">
-      <h2 class="calc-title">인원별 생수 · 수건 자동 계산</h2>
-      <div class="inputs-grid">
-        <div class="input-box">
-          <label for="guestCount">인원수 (명)</label>
-          <div class="stepper">
-            <button type="button" class="step-btn" id="guestMinus" aria-label="인원 감소">-</button>
-            <input type="number" id="guestCount" class="num-input" min="1" max="30" value="2" />
-            <button type="button" class="step-btn" id="guestPlus" aria-label="인원 증가">+</button>
-          </div>
-        </div>
-        <div class="input-box">
-          <label for="nightCount">숙박 일수 (박)</label>
-          <div class="stepper">
-            <button type="button" class="step-btn" id="nightMinus" aria-label="박수 감소">-</button>
-            <input type="number" id="nightCount" class="num-input" min="1" max="30" value="1" />
-            <button type="button" class="step-btn" id="nightPlus" aria-label="박수 증가">+</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="result-grid">
-        <div class="result-box">
-          <div class="result-label">웰컴 생수 (1병/1인×1박)</div>
-          <div class="result-val" id="waterTotal">2병</div>
-          <div class="result-sub" id="waterDetail">기준: 2명 × 1박 × 1병</div>
-        </div>
-        <div class="result-box">
-          <div class="result-label">수건 총 수량 (2장/1인×1박 + 고정)</div>
-          <div class="result-val" id="towelTotal">10장</div>
-          <div class="result-sub" id="towelDetail">욕실 4장 + 족욕탕 5장 + 세면대 1장</div>
-        </div>
-      </div>
-    </section>
-
     <div id="checklistRoot"></div>
   </div>
 
+  <div class="toast" id="toast">완료 보고 메시지가 복사되었습니다. 카톡에 붙여넣어 주세요!</div>
+
   <div class="footer-bar">
     <div class="footer-inner">
-      <button type="button" class="reset-btn" id="resetBtn">모두 초기화</button>
+      <button type="button" class="reset-btn" id="resetBtn">초기화</button>
+      <button type="button" class="kakao-btn" id="kakaoReportBtn">💬 카톡으로 완료 보고하기</button>
     </div>
   </div>
 
@@ -315,12 +165,12 @@
         ]
       },
       {
-        title: "2단계: 침실 및 개인 공간 세팅 (클레임 1순위 구역)" (파란색 극세사 걸레 사용),
+        title: "2단계: 침실 및 개인 공간 세팅 (클레임 1순위 구역) (파란색 극세사 걸레 사용)",
         items: [
           "매트리스 주변 사이 사이 청소",
           "침대 헤드 및 콘센트 먼지 닦기",
           "한옥방의 프라이버시 커튼(블라인드) 얼룩 확인 및 원형 창이 보이게 위로 말아 올리기",
-          "새 침구류 세팅 (매트리스 커버, 이불 커버, 베개 커버 씌우기) - 린넨실에서 퀸세트와 싱글세트로 정리된 것 사용"
+          "새 침구류 세팅 (매트리스 커버, 이불 커버, 베개 커버 씌우기) - 린넨실에서 퀸세트와 싱글세트로 정리된 것 사용",
           "새 침구류 세팅 후 돌돌이로 머리카락 및 먼지 제거"
         ]
       },
@@ -333,19 +183,19 @@
         ]
       },
       {
-        title: "4단계: 주방 청소 (주방 청소시 뜰어쓰는 1회용 행주 사용)",
+        title: "4단계: 주방 청소 (주방 청소시 뜯어쓰는 1회용 행주 사용)",
         items: [
           "주방/탕비실 사용한 컵, 식기류 설거지 및 건조대 정리",
           "사용하지 않은 상단 선반의 커피잔과 와인잔은 마른 행주로 먼지 훔치기",
           "전자레인지 내,외부 청소",
           "커피포트(전기주전자) 내부 물 비우기 및 세척",
           "인덕션 표면 얼룩 제거",
-          "인덕션 옆 블라인드 오염 및 먼지 제거".
-          "씽크대 배수구 음식물 쩌꺼기 제거"
+          "인덕션 옆 블라인드 오염 및 먼지 제거",
+          "씽크대 배수구 음식물 찌꺼기 제거"
         ]
       },
       {
-        title: "5단계: 욕실 및 세면대 청소 (물기 제거 핵심) (유리는 파란색 극세사 걸레 사용 )",
+        title: "5단계: 욕실 및 세면대 청소 (물기 제거 핵심) (유리는 파란색 극세사 걸레 사용)",
         items: [
           "배수구 머리카락 제거 (세면대, 샤워부스 트랩 필수)",
           "변기 내부/외부 세척",
@@ -354,7 +204,7 @@
           "어메니티 리필 확인 (샴푸, 린스, 바디워시, 핸드워시)",
           "휴지(화장지) 잔량 확인 및 여유분 비치 (욕실 변기 위 수건걸이에 1개씩, 세면대 하단에 4개)",
           "새 수건(인원수 맞게) 비치 : 17장 비치 (족욕탕에 돌돌 말아서 5장 비치, 세면대 수건걸이에 각 1장 비치, 욕실에 각각 5장 비치)",
-          "서구 관광객의 경우 목욕타월 비치 (수량은 호스트가 매번 카톡으로 전달 예정),
+          "서구 관광객의 경우 목욕타월 비치 (수량은 호스트가 매번 카톡으로 전달 예정)",
           "족욕탕 청소 (배스밤 색소 없는지 확인)",
           "헤어드라이기 정상 작동 및 필터 먼지 확인"
         ]
@@ -368,7 +218,7 @@
           "창틀 오염물질 물티슈로 제거",
           "건조된 침구류 세트 포장 : 퀸세트(베개커버 2장, 매트리스커버 1장, 이불커버 1장씩) 싱글세트(베개커버 1장, 매트리스커버 1장, 이불커버 1장씩) (싱글 매트리스커버와 이불커버는 붉은실로 박음질 됨)",
           "모아놓은 수건과 타월은 반반 나눠서 세탁실과 린넨실에서 세탁과 건조",
-          "건조기 사용 후 반드시 먼지 필터 청소(매번 건조전에 경고창이 뜨니 건조 종료 시마다 먼지 필터 청소 필요 )"
+          "건조기 사용 후 반드시 먼지 필터 청소 (매번 건조전에 경고창이 뜨니 건조 종료 시마다 먼지 필터 청소 필요)"
         ]
       },
       {
@@ -391,73 +241,22 @@
     ];
 
     const STORAGE_KEY = "laonstay_checklist_state_v1";
-    const CALC_KEY = "laonstay_checklist_calc_v1";
     const totalCount = STEPS.reduce((sum, s) => sum + s.items.length, 0);
     let checkedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-
-    const guestInput = document.getElementById("guestCount");
-    const nightInput = document.getElementById("nightCount");
-
-    function updateSupplies() {
-      const guests = Math.max(1, Math.min(30, parseInt(guestInput.value, 10) || 1));
-      const nights = Math.max(1, Math.min(30, parseInt(nightInput.value, 10) || 1));
-      guestInput.value = guests;
-      nightInput.value = nights;
-
-      const waterCount = guests * nights;
-      const roomTowels = guests * nights * 2;
-      const footBathTowels = 5;
-      const sinkTowels = 1;
-      const totalTowels = roomTowels + footBathTowels + sinkTowels;
-
-      document.getElementById("waterTotal").textContent = `${waterCount}병`;
-      document.getElementById("waterDetail").textContent = `기준: ${guests}명 × ${nights}박 × 1병`;
-
-      document.getElementById("towelTotal").textContent = `${totalTowels}장`;
-      document.getElementById("towelDetail").textContent = `욕실 ${roomTowels}장 + 족욕탕 ${footBathTowels}장 + 세면대 ${sinkTowels}장`;
-
-      localStorage.setItem(CALC_KEY, JSON.stringify({ guests, nights }));
-    }
-
-    function loadCalcState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(CALC_KEY) || "null");
-        if (saved) {
-          guestInput.value = saved.guests || 2;
-          nightInput.value = saved.nights || 1;
-        }
-      } catch (e) {}
-      updateSupplies();
-    }
-
-    document.getElementById("guestMinus").addEventListener("click", () => {
-      guestInput.value = (parseInt(guestInput.value, 10) || 2) - 1;
-      updateSupplies();
-    });
-    document.getElementById("guestPlus").addEventListener("click", () => {
-      guestInput.value = (parseInt(guestInput.value, 10) || 2) + 1;
-      updateSupplies();
-    });
-    document.getElementById("nightMinus").addEventListener("click", () => {
-      nightInput.value = (parseInt(nightInput.value, 10) || 1) - 1;
-      updateSupplies();
-    });
-    document.getElementById("nightPlus").addEventListener("click", () => {
-      nightInput.value = (parseInt(nightInput.value, 10) || 1) + 1;
-      updateSupplies();
-    });
-    guestInput.addEventListener("input", updateSupplies);
-    nightInput.addEventListener("input", updateSupplies);
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedSet]));
     }
 
-    function updateProgress() {
-      const doneCount = [...checkedSet].filter(id => {
+    function getDoneCount() {
+      return [...checkedSet].filter(id => {
         const [sIdx, iIdx] = id.split("-").map(Number);
         return STEPS[sIdx] && STEPS[sIdx].items[iIdx];
       }).length;
+    }
+
+    function updateProgress() {
+      const doneCount = getDoneCount();
       const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
       document.getElementById("pctText").textContent = pct + "%";
       document.getElementById("barFill").style.width = pct + "%";
@@ -465,14 +264,80 @@
       document.getElementById("remainText").textContent = `남은 항목 ${totalCount - doneCount}개`;
     }
 
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function buildReportMessage() {
+      const doneCount = getDoneCount();
+      const remainCount = totalCount - doneCount;
+      const now = new Date();
+      const timeStr = now.toLocaleString("ko-KR", {
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      let msg = `[라온스테이 객실 청소 완료 보고]\n`;
+      msg += `• 완료 시각: ${timeStr}\n`;
+      msg += `• 진행 현황: ${doneCount}/${totalCount} 완료 (${remainCount === 0 ? "전체 완료" : `미완료 ${remainCount}개`})\n`;
+
+      if (remainCount > 0) {
+        const unchecked = [];
+        STEPS.forEach((step, sIdx) => {
+          step.items.forEach((text, iIdx) => {
+            if (!checkedSet.has(`${sIdx}-${iIdx}`)) {
+              unchecked.push(`- ${text}`);
+            }
+          });
+        });
+        msg += `\n[미체크 항목]\n${unchecked.slice(0, 5).join("\n")}`;
+        if (unchecked.length > 5) msg += `\n...외 ${unchecked.length - 5}건`;
+      } else {
+        msg += `\n모든 체크리스트 항목 점검을 완료했습니다. 인증샷 첨부합니다.`;
+      }
+      return msg;
+    }
+
+    async function handleKakaoReport() {
+      const doneCount = getDoneCount();
+      if (doneCount < totalCount) {
+        const proceed = confirm(`아직 체크하지 않은 항목이 ${totalCount - doneCount}개 남아 있습니다.\n그래도 완료 보고를 전송할까요?`);
+        if (!proceed) return;
+      }
+
+      const reportText = buildReportMessage();
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "객실 청소 완료 보고",
+            text: reportText
+          });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(reportText);
+        showToast("보고 내용이 복사되었습니다. 카톡방에 붙여넣기 하세요!");
+      } catch (e) {
+        alert(reportText);
+      }
+    }
+
     function render() {
       const root = document.getElementById("checklistRoot");
       root.innerHTML = "";
-
       STEPS.forEach((step, sIdx) => {
         const card = document.createElement("section");
         card.className = "step-card";
-
         const h2 = document.createElement("h2");
         h2.className = "step-title";
         h2.textContent = step.title;
@@ -481,15 +346,12 @@
         step.items.forEach((text, iIdx) => {
           const id = `${sIdx}-${iIdx}`;
           const isChecked = checkedSet.has(id);
-
           const row = document.createElement("div");
           row.className = "item" + (isChecked ? " done" : "");
-
           const cb = document.createElement("input");
           cb.type = "checkbox";
           cb.id = id;
           cb.checked = isChecked;
-
           const lbl = document.createElement("label");
           lbl.htmlFor = id;
           lbl.textContent = text;
@@ -510,10 +372,8 @@
           row.appendChild(lbl);
           card.appendChild(row);
         });
-
         root.appendChild(card);
       });
-
       updateProgress();
     }
 
@@ -525,7 +385,8 @@
       }
     });
 
-    loadCalcState();
+    document.getElementById("kakaoReportBtn").addEventListener("click", handleKakaoReport);
+
     render();
   </script>
 </body>
